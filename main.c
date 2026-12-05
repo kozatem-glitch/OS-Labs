@@ -58,7 +58,8 @@ void *dilatation(void *arg)
 
     for (int i = a->start_row; i < a->end_row; i++) 
     {
-        for (int j = 0; j < a->cols; j++) {
+        for (int j = 0; j < a->cols; j++) 
+        {
             double max = a->input[i * a->cols + j];
             
             for (int t = i - half_r; t <= i + half_r; t++) 
@@ -69,7 +70,9 @@ void *dilatation(void *arg)
                     {
                         double v = a->input[t * a->cols + l];
                         if (v > max) 
-max = v;
+                        {
+                            max = v;
+                        }
                     }
                 }
             }
@@ -337,10 +340,10 @@ int main(int argc, char **argv)
         checksum_erosion += res_erosion[i];
         checksum_dilation += res_dilation[i];
     }
-    
+
     len = snprintf(msg, sizeof(msg), "checksum_erosion = %.6f\n", checksum_erosion);
     write(STDOUT_FILENO, msg, len);
-    
+
     len = snprintf(msg, sizeof(msg), "checksum_dilation = %.6f\n", checksum_dilation);
     write(STDOUT_FILENO, msg, len);
 
