@@ -330,10 +330,18 @@ int main(int argc, char **argv)
     len = snprintf(msg, sizeof(msg), "Time: %.3f ms\n", t_end - t_start);
     write(STDOUT_FILENO, msg, len);
     
-    len = snprintf(msg, sizeof(msg), "res_erosion[0][0] = %.6f\n", res_erosion[0]);
+    double checksum_erosion = 0.0;
+    double checksum_dilation = 0.0;
+    for (int i = 0; i < rows * cols; i++) 
+    {
+        checksum_erosion += res_erosion[i];
+        checksum_dilation += res_dilation[i];
+    }
+    
+    len = snprintf(msg, sizeof(msg), "checksum_erosion = %.6f\n", checksum_erosion);
     write(STDOUT_FILENO, msg, len);
     
-    len = snprintf(msg, sizeof(msg), "res_dilation[0][0] = %.6f\n", res_dilation[0]);
+    len = snprintf(msg, sizeof(msg), "checksum_dilation = %.6f\n", checksum_dilation);
     write(STDOUT_FILENO, msg, len);
 
     free(data);
