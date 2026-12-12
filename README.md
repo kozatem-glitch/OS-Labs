@@ -55,3 +55,8 @@ sudo apt install build-essential
 make
 ```
 
+### Запуск
+```bash
+./parent
+```
+
