@@ -15,9 +15,9 @@
 
 stdin → [Parent] → shm1 → [Child1: toupper] → shm2 → [Child2: убрать пробелы] → stdout
 
-- **Parent** — читает данные из stdin, передаёт через shared memory
-- **Child1** — переводит текст в верхний регистр
-- **Child2** — удаляет задвоенные пробелы
+- **Parent** - читает данные из stdin, передаёт через shared memory
+- **Child1** - переводит текст в верхний регистр
+- **Child2** - удаляет задвоенные пробелы
 
 
 ### Структура shared memory
@@ -26,8 +26,8 @@ stdin → [Parent] → shm1 → [Child1: toupper] → shm2 → [Child2: убра
 
 ### Синхронизация
 Для каждого shared memory используется пара семафоров:
-- `sem_write` — разрешение на запись (producer)
-- `sem_read` — разрешение на чтение (consumer)
+- `sem_write` - разрешение на запись (producer)
+- `sem_read` - разрешение на чтение (consumer)
 
 ## Структура проекта
 lab3/
